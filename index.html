@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KIMI AI — Anime Companion Studio</title>
+  <link rel="stylesheet" href="/css/kimi-app.css" />
+</head>
+<body class="animations-enabled">
+  <div class="rgb-ambient-layer" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <button id="brandHomeLink" class="brand-btn" type="button">
+      <span id="brandDot" class="brand-dot"></span>
+      <span>KIMI AI</span>
+    </button>
+
+    <div class="status-chips">
+      <span id="viewChip" class="chip">Home</span>
+      <span id="moodChip" class="chip">Mood: Happy • Hearts</span>
+      <span id="speechStatusChip" class="chip">Kimi Voice: Ready</span>
+    </div>
+
+    <button id="mainMenuBtn" class="menu-toggle-btn" type="button">Menu ☰</button>
+  </header>
+
+  <nav id="menuDrawer" class="menu-drawer" aria-label="KIMI AI Sections">
+    <button class="drawer-item active" data-menu-section="home" type="button">🏠 Virtual Room (Home)</button>
+    <button class="drawer-item" data-menu-section="chat" type="button">1. Chat</button>
+    <button class="drawer-item" data-menu-section="voice" type="button">2. Voice Call</button>
+    <button class="drawer-item" data-menu-section="drawing" type="button">3. Drawing Upload</button>
+    <button class="drawer-item" data-menu-section="review" type="button">4. Video Review</button>
+    <button class="drawer-item" data-menu-section="routine" type="button">5. Daily Routine</button>
+    <button class="drawer-item" data-menu-section="settings" type="button">6. Settings</button>
+    <button class="drawer-item" data-menu-section="memory" type="button">7. Profile &amp; Memory</button>
+  </nav>
+
+  <main class="workspace">
+    <!-- Left / Primary Stage: Kimi's Virtual Bedroom & Study Room -->
+    <section class="stage-column">
+      <div class="room-stage">
+        <div class="room-decor-tag">Pink-Blue RGB Bedroom &amp; Study Room • Desk, Bed, Books &amp; Stationery</div>
+
+        <div id="characterLayer" class="character-layer idle-breath">
+          <video id="kimiVideo" class="kimi-video" autoplay loop muted playsinline></video>
+          <div id="characterPlaceholder" class="character-placeholder">
+            <img id="kimiOfficialRefImg" src="/images/kimi_official_ref.png" alt="Kimi Reference" onerror="this.style.display='none'" />
+            <p class="muted">Animation asset preview:</p>
+            <strong id="placeholderAssetLabel">/videos/70675.mp4</strong>
+          </div>
+        </div>
+
+        <div class="room-quick-bar">
+          <button type="button" class="mini-btn" onclick="window.KimiAtoZApp?.setView('chat')">Chat</button>
+          <button type="button" class="mini-btn" onclick="window.KimiAtoZApp?.setView('voice')">Voice Call</button>
+          <button type="button" class="mini-btn" onclick="window.KimiAtoZApp?.setView('drawing')">Drawing</button>
+          <button type="button" class="mini-btn" onclick="window.KimiAtoZApp?.setView('review')">Shorts Review</button>
+          <button type="button" class="mini-btn" onclick="window.KimiAtoZApp?.setView('routine')">Routine</button>
+          <button type="button" class="mini-btn" onclick="window.KimiAtoZApp?.setView('memory')">Memory</button>
+          <button type="button" class="mini-btn" onclick="window.KimiAtoZApp?.setView('settings')">Settings</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right / Interactive Panel -->
+    <section class="panel-column">
+      <!-- HOME VIEW -->
+      <div data-view-panel="home" class="view-panel active">
+        <h2>Kimi — Your AI Companion</h2>
+        <p class="muted">Hindi, Hinglish, English, Marathi aur Japanese mein baat kijiye, artwork dikhaiye ya Shorts ideas discuss kijiye.</p>
+
+        <div id="homeRecentStream" class="chat-stream"></div>
+
+        <form id="homeComposerForm" class="composer-form">
+          <input id="homeMessageInput" type="text" placeholder="Kimi se baat karein ya kuch puchein..." autocomplete="off" />
+          <label class="attach-label">
+            Attach
+            <input id="homeMediaInput" type="file" accept="image/*,video/*" hidden />
+          </label>
+          <button id="homeMicBtn" type="button" class="secondary-btn">Call</button>
+          <button type="submit" class="primary-btn">Send</button>
+        </form>
+        <div id="homeAttachName" class="muted small-note">No attachment</div>
+      </div>
+
+      <!-- 1. CHAT -->
+      <div data-view-panel="chat" class="view-panel">
+        <div class="panel-header-row">
+          <h2>1. Chat</h2>
+          <button id="newChatBtn" type="button" class="secondary-btn">Clear Chat</button>
+        </div>
+        <div id="chatFullStream" class="chat-stream tall"></div>
+        <form id="chatForm" class="composer-form">
+          <input id="chatInput" type="text" placeholder="Message Kimi in Hindi, Hinglish, English, Marathi or Japanese..." autocomplete="off" />
+          <button type="submit" class="primary-btn">Send</button>
+        </form>
+      </div>
+
+      <!-- 2. VOICE CALL -->
+      <div data-view-panel="voice" class="view-panel">
+        <h2>2. Voice Call</h2>
+        <p id="callStatusText" class="chip">Call Status: Idle</p>
+        <p class="muted">Kimi ke saath direct voice call start kijiye aur friendly anime-style voice mein baat kijiye.</p>
+        <div class="button-row">
+          <button id="startCallBtn" type="button" class="primary-btn">Start Call</button>
+          <button id="muteMicBtn" type="button" class="secondary-btn">Mute Mic</button>
+          <button id="endCallBtn" type="button" class="danger-btn">End Call</button>
+        </div>
+      </div>
+
+      <!-- 3. DRAWING UPLOAD -->
+      <div data-view-panel="drawing" class="view-panel">
+        <h2>3. Drawing Upload</h2>
+        <p class="muted">Apni drawing upload kijiye—line art, proportions, shading aur finishing par feedback paayein.</p>
+        <input id="drawingUploadInput" type="file" accept="image/*" />
+        <img id="drawingPreview" class="preview-media" alt="Drawing Preview" style="display:none;" />
+        <input id="drawingNotes" type="text" placeholder="Notes (e.g. eyes, hair flow, proportions, shading)..." />
+        <button id="submitDrawingBtn" type="button" class="primary-btn">Review Drawing</button>
+      </div>
+
+      <!-- 4. VIDEO REVIEW -->
+      <div data-view-panel="review" class="view-panel">
+        <h2>4. Video Review</h2>
+        <p class="muted">Apna video ya YouTube Shorts draft upload kijiye—editing, pacing, hook aur presentation par ideas lein.</p>
+        <input id="videoUploadInput" type="file" accept="video/*" />
+        <video id="videoPreview" class="preview-media" controls style="display:none;"></video>
+        <input id="videoNotes" type="text" placeholder="Notes (e.g. hook, pacing, Shorts title or caption)..." />
+        <button id="submitVideoBtn" type="button" class="primary-btn">Review Video</button>
+      </div>
+
+      <!-- 5. DAILY ROUTINE -->
+      <div data-view-panel="routine" class="view-panel">
+        <h2>5. Daily Routine</h2>
+        <p class="muted">Snack time, study time, drawing time aur relaxation schedule customize karein.</p>
+        <div id="routineItemsList" class="routine-list"></div>
+        <div class="button-row">
+          <button id="checkRoutineNowBtn" type="button" class="primary-btn">Check Current Routine</button>
+          <button id="enableNotifBtn" type="button" class="secondary-btn">Enable Notifications</button>
+          <button id="testReminderBtn" type="button" class="secondary-btn">Test Reminder</button>
+        </div>
+      </div>
+
+      <!-- 6. SETTINGS -->
+      <div data-view-panel="settings" class="view-panel">
+        <h2>6. Settings</h2>
+        <div class="settings-grid">
+          <label class="field-box">
+            <span>Language</span>
+            <select id="setLang">
+              <option value="hi-IN">Hindi / Hinglish (hi-IN)</option>
+              <option value="en-IN">English India (en-IN)</option>
+              <option value="en-US">English US (en-US)</option>
+              <option value="mr-IN">Marathi (mr-IN)</option>
+              <option value="ja-JP">Japanese (ja-JP)</option>
+            </select>
+          </label>
+
+          <label class="field-box">
+            <span>Voice Speed</span>
+            <select id="setVoiceRate">
+              <option value="-5%">Slower (-5%)</option>
+              <option value="+0%">Normal (+0%)</option>
+              <option value="+6%">Airy Cute (+6%)</option>
+              <option value="+12%">Upbeat (+12%)</option>
+            </select>
+          </label>
+
+          <label class="field-box">
+            <span>Voice Pitch</span>
+            <select id="setVoicePitch">
+              <option value="+6Hz">Soft (+6Hz)</option>
+              <option value="+12Hz">Cute (+12Hz)</option>
+              <option value="+16Hz">Anime Youthful (+16Hz)</option>
+            </select>
+          </label>
+
+          <label class="field-box">
+            <span>Room Theme</span>
+            <select id="setTheme">
+              <option value="night-rgb">Night Pink-Blue RGB</option>
+              <option value="soft-dawn">Soft Pastel Room</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="toggle-list">
+          <label class="toggle-row"><input id="setTtsEnabled" type="checkbox" /> <span>Kimi Voice (TTS) Enabled</span></label>
+          <label class="toggle-row"><input id="setAnimations" type="checkbox" /> <span>Room &amp; Character Animations</span></label>
+          <label class="toggle-row"><input id="setTilt" type="checkbox" /> <span>Device Tilt Parallax</span></label>
+          <label class="toggle-row"><input id="setShake" type="checkbox" /> <span>Device Shake Reaction</span></label>
+          <label class="toggle-row"><input id="setNotifications" type="checkbox" /> <span>Schedule Reminders</span></label>
+        </div>
+      </div>
+
+      <!-- 7. PROFILE & MEMORY -->
+      <div data-view-panel="memory" class="view-panel">
+        <div class="panel-header-row">
+          <h2>7. Profile &amp; Memory</h2>
+          <label class="toggle-inline">
+            <input id="memoryEnabledToggle" type="checkbox" />
+            <span>Memory Enabled</span>
+          </label>
+        </div>
+
+        <input id="memSearchInput" type="search" placeholder="Search saved profile, character, projects or media memory..." />
+
+        <div class="memory-cards">
+          <div id="memCard_userProfile" class="card-box">
+            <div class="card-top"><strong>User Profile</strong><button id="delMem_userProfile" type="button" class="mini-btn">Delete</button></div>
+            <textarea id="mem_userProfile" rows="2"></textarea>
+          </div>
+          <div id="memCard_kimiCharacter" class="card-box">
+            <div class="card-top"><strong>Kimi Character Spec</strong><button id="delMem_kimiCharacter" type="button" class="mini-btn">Reset</button></div>
+            <textarea id="mem_kimiCharacter" rows="3"></textarea>
+          </div>
+          <div id="memCard_creativeProjects" class="card-box">
+            <div class="card-top"><strong>Creative Projects</strong><button id="delMem_creativeProjects" type="button" class="mini-btn">Delete</button></div>
+            <textarea id="mem_creativeProjects" rows="2"></textarea>
+          </div>
+          <div id="memCard_conversationContext" class="card-box">
+            <div class="card-top"><strong>Recent Conversation Context</strong><button id="delMem_conversationContext" type="button" class="mini-btn">Delete</button></div>
+            <textarea id="mem_conversationContext" rows="2"></textarea>
+          </div>
+          <div id="memCard_mediaContext" class="card-box">
+            <div class="card-top"><strong>Artwork &amp; Video Context</strong><button id="delMem_mediaContext" type="button" class="mini-btn">Delete</button></div>
+            <textarea id="mem_mediaContext" rows="2"></textarea>
+          </div>
+        </div>
+
+        <button id="clearMemoryBtn" type="button" class="danger-btn">Clear All Memory &amp; Chat</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/kimi-app.js"></script>
+</body>
+</html>
