@@ -1,0 +1,234 @@
+:root {
+  --bg-main: #0b0d17;
+  --panel-bg: rgba(18, 22, 38, 0.9);
+  --border: rgba(255, 255, 255, 0.12);
+  --text: #f3f5ff;
+  --muted: #aab2d5;
+  --accent-pink: #ff69b4;
+  --accent-blue: #58a6ff;
+}
+
+body.theme-soft-dawn {
+  --bg-main: #181326;
+  --panel-bg: rgba(34, 27, 56, 0.92);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: radial-gradient(circle at top left, rgba(255, 105, 180, 0.16), transparent 45%),
+              radial-gradient(circle at bottom right, rgba(88, 166, 255, 0.16), transparent 45%),
+              var(--bg-main);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-bg);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-blue);
+}
+
+.brand-dot.speaking {
+  background: var(--accent-pink);
+  box-shadow: 0 0 10px var(--accent-pink);
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.menu-drawer {
+  display: none;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-bg);
+}
+
+.menu-drawer.open {
+  display: flex;
+}
+
+button, input, select {
+  font: inherit;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 11px;
+}
+
+button {
+  cursor: pointer;
+}
+
+button.active {
+  border-color: var(--accent-pink);
+  background: rgba(255, 105, 180, 0.2);
+}
+
+.main-layout {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+[data-view-panel] {
+  display: none;
+}
+
+[data-view-panel].active {
+  display: block;
+}
+
+.home-stage {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 16px;
+}
+
+@media (max-width: 820px) {
+  .home-stage {
+    grid-template-columns: 1fr;
+  }
+}
+
+.character-layer {
+  position: relative;
+  min-height: 400px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: #101426;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.character-layer video {
+  width: 100%;
+  height: 100%;
+  max-height: 480px;
+  object-fit: contain;
+}
+
+.character-placeholder {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px;
+  text-align: center;
+  background: rgba(11, 13, 23, 0.85);
+}
+
+.character-placeholder.show {
+  display: flex;
+}
+
+.panel-card {
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stream-box {
+  max-height: 250px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.msg {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.msg.user {
+  background: rgba(88, 166, 255, 0.14);
+}
+
+.msg.kimi {
+  background: rgba(255, 105, 180, 0.14);
+}
+
+.msg-meta {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.preview-media {
+  max-width: 220px;
+  max-height: 160px;
+  border-radius: 8px;
+}
+
+.card-box {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.row-gap {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
