@@ -1,8 +1,7 @@
 {
   "version": 2,
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/app.py" },
-    { "source": "/", "destination": "/index.html" },
-    { "source": "/((?!api/).*)", "destination": "/$1" }
+    { "source": "/api/(.*)", "destination": "/api.py" },
+    { "source": "/(.*)", "destination": "/api.py" }
   ]
 }
